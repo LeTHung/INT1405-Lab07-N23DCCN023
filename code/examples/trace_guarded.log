@@ -1,0 +1,25 @@
+[S1] TCP server listening ('127.0.0.1', 52575); clock=(0, 0, 0)
+[S2] TCP server listening ('127.0.0.1', 52576); clock=(0, 0, 0)
+[S3] TCP server listening ('127.0.0.1', 52577); clock=(0, 0, 0)
+[S1] Apply S1:1 profile='Alice'; clock=(1, 0, 0)
+[NETWORK] Delay S1:1 -> S2 until tick 5
+[NETWORK] Delay S1:1 -> S3 until tick 5
+[CLIENT] Write S1:1 via S1; V_write=(1, 0, 0)
+[BASELINE] S2 before delayed replication: None, clock=(0, 0, 0)
+[PROXY] Validation Failed! S2 clock=(0, 0, 0) does not dominate required=(1, 0, 0); STALL
+[PROXY] Fetch missing write S1:1 from S1 -> S2
+[S2] Apply S1:1 profile='Alice'; clock=(1, 0, 0)
+[PROXY] Repair complete: S2 clock=(1, 0, 0); RESUME
+[CLIENT] Read via S2: profile='Alice', clock=(1, 0, 0); V_read=(1, 0, 0)
+[VERIFY] PASS RYW preserved
+[READER] Read via S1: profile='Alice', clock=(1, 0, 0); V_read=(1, 0, 0)
+[PROXY] Validation Failed! S3 clock=(0, 0, 0) does not dominate required=(1, 0, 0); STALL
+[PROXY] Fetch missing write S1:1 from S1 -> S3
+[PROXY] Fetch missing write S1:1 from S2 -> S3
+[S3] Apply S1:1 profile='Alice'; clock=(1, 0, 0)
+[PROXY] Repair complete: S3 clock=(1, 0, 0); RESUME
+[READER] Read via S3: profile='Alice', clock=(1, 0, 0); V_read=(1, 0, 0)
+[VERIFY] PASS MR preserved across S1 -> S3
+[NETWORK] Deliver S1:1 -> S2 at tick 5
+[NETWORK] Deliver S1:1 -> S3 at tick 5
+[VERIFY] PASS eventual propagation converges all 3 replicas
